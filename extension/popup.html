@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 220px;
+      font-family: Arial, sans-serif;
+      padding: 12px;
+    }
+    input, button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 6px;
+    }
+    #status {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h3>Study Focus Tracker</h3>
+
+  <label>Paste your token:</label>
+  <input type="text" id="tokenInput" placeholder="JWT token" />
+  <button id="saveTokenBtn">Save Token</button>
+
+  <hr />
+
+  <button id="startBtn">Start Session</button>
+  <button id="endBtn">End Session</button>
+
+  <div id="status">Not tracking</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
