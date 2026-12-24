@@ -1,54 +1,96 @@
 # Study Focus Tracker
 
-A full-stack productivity app for students — plan tasks, then measure how focused you actually stayed while working on them.
+A full-stack productivity application that helps students plan study tasks and understand how their time is divided between focused work and distractions.
 
-## What it does
+## Features
 
-- Users register/login with secure authentication (JWT + bcrypt password hashing)
-- Create and manage study tasks (add, complete, delete)
-- Start a "Study Session" and track it with a companion Chrome extension
-- The extension detects time spent on Instagram during an active session
-- A dashboard visualizes focused vs. distracted time per session, with charts and history
+- Register and log in using JWT authentication and bcrypt password hashing.
+- Create, complete, and delete study tasks.
+- Start and end study sessions.
+- Use a companion Chrome extension to track active-tab time during a session.
+- Track time spent on Instagram while a study session is active.
+- View focused and distracted time through a React dashboard with charts and session history.
 
 ## Architecture
 
-**How the pieces connect:**
-1. User logs in via the React app → receives a JWT token
-2. Token is pasted into the Chrome extension (stored via `chrome.storage.local`)
-3. Extension calls the backend to start/end a study session, tracking active-tab time via `chrome.tabs.query`
-4. Session data (start time, end time, distraction seconds) is stored in MongoDB
-5. The React dashboard fetches session history and renders it as a bar chart
+```text
+React frontend
+   |  login / tasks / dashboard requests
+   v
+Node.js + Express API
+   |  JWT authentication and session endpoints
+   v
+MongoDB
 
-## Tech Stack
+Chrome extension (Manifest V3)
+   |  session requests and active-tab tracking
+   +--------------------------> Express API
+                                      |
+                                      v
+                                  MongoDB
+                                      |
+                                      v
+                              React dashboard
+```
 
-- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt
-- **Frontend:** React, Vite, React Router, Axios, Recharts
-- **Extension:** Chrome Extension Manifest V3, Chrome Tabs & Storage APIs
+### Main components
 
-## Setup
+- **Frontend:** React, Vite, React Router, Axios, Recharts.
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt.
+- **Browser extension:** Chrome Extension Manifest V3, Tabs API, Storage API.
 
-### Backend
+## Run locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kpsingh777/study-focus-tracker.git
+cd study-focus-tracker
+```
+
+### 2. Start the backend
+
 ```bash
 cd backend
 npm install
-# create a .env file based on .env.example
+```
+
+Create a `.env` file using the keys documented in `.env.example`, then start the backend:
+
+```bash
 npm run dev
 ```
 
-### Frontend
+### 3. Start the frontend
+
+In a separate terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-### Extension
-1. Go to `chrome://extensions`
-2. Enable Developer Mode
-3. Click "Load unpacked" and select the `extension` folder
+### 4. Load the Chrome extension
 
-## Known limitations / future improvements
+1. Open `chrome://extensions`.
+2. Enable Developer mode.
+3. Select **Load unpacked**.
+4. Choose the repository's `extension` directory.
 
-- Sessions aren't auto-closed if the browser closes mid-session — planned fix: a scheduled job (`node-cron`) that closes stale sessions past a threshold
-- Currently tracks only Instagram; could be extended to a configurable list of distracting sites
-- Extension requires manual token paste; could add a proper login flow inside the popup
+## Current limitations
+
+- A session may remain open if the browser closes unexpectedly. A scheduled cleanup job is a possible improvement.
+- Instagram is currently the tracked distraction site; the list could be made configurable.
+- The extension currently requires the JWT to be entered manually. An extension-side login flow would improve usability.
+
+## Engineering concepts demonstrated
+
+- REST API design and frontend/backend integration.
+- JWT-based authentication and password hashing.
+- MongoDB persistence and session tracking.
+- Browser extension integration.
+- Dashboard data visualisation.
+
+---
+Built to explore full-stack development and browser-based activity tracking.
